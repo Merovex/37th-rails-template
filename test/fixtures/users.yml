@@ -1,0 +1,9 @@
+alice_at_acme:
+  identity: alice
+  account: acme
+  name: Alice
+
+bob_at_acme:
+  identity: bob
+  account: acme
+  name: Bob

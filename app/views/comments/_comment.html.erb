@@ -1,0 +1,15 @@
+<article id="<%= dom_id(comment) %>" class="comment">
+  <header class="comment__header">
+    <strong><%= comment.author.name %></strong>
+    <time datetime="<%= comment.created_at.iso8601 %>" data-controller="local-time">
+      <%= comment.created_at.to_formatted_s(:long) %>
+    </time>
+  </header>
+  <div class="comment__body"><%= simple_format(comment.body) %></div>
+  <% if comment.editable_by?(Current.user) %>
+    <%= button_to "Delete", post_comment_path(comment.post, comment),
+        method: :delete,
+        class: "button button--link",
+        data: { turbo_confirm: "Delete this comment?" } %>
+  <% end %>
+</article>

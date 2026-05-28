@@ -1,0 +1,51 @@
+<% content_for :title, @post.title %>
+
+<%= turbo_stream_from Current.account, @post %>
+
+<article id="<%= dom_id(@post) %>" class="post">
+  <header class="post__header">
+    <h1><%= @post.title %></h1>
+    <p class="post__meta">
+      by <%= @post.author.name %> ·
+      <time datetime="<%= @post.created_at.iso8601 %>" data-controller="local-time">
+        <%= @post.created_at.to_formatted_s(:long) %>
+      </time>
+      <% if @post.published? %>
+        · published <time datetime="<%= @post.publication.published_at.iso8601 %>" data-controller="local-time">
+          <%= @post.publication.published_at.to_formatted_s(:long) %>
+        </time>
+      <% end %>
+    </p>
+  </header>
+
+  <div class="post__body"><%= simple_format(@post.body) %></div>
+
+  <aside class="post__actions">
+    <% if @post.draft? %>
+      <%= button_to "Publish", post_publication_path(@post), method: :post, class: "button" %>
+    <% else %>
+      <%= button_to "Unpublish", post_publication_path(@post), method: :delete, class: "button button--secondary" %>
+    <% end %>
+
+    <% if @post.featured? %>
+      <%= button_to "Unfeature", post_featuring_path(@post), method: :delete, class: "button button--secondary" %>
+    <% else %>
+      <%= button_to "Feature", post_featuring_path(@post), method: :post, params: { featuring: { reason: "Editor's pick" } }, class: "button button--secondary" %>
+    <% end %>
+
+    <%= button_to "Archive", post_archival_path(@post), method: :post, class: "button button--secondary",
+        data: { turbo_confirm: "Archive this post?" } %>
+
+    <% if @post.editable_by?(Current.user) %>
+      <%= link_to "Edit", edit_post_path(@post), class: "button button--link" %>
+    <% end %>
+  </aside>
+
+  <section class="comments">
+    <h2>Comments</h2>
+    <div id="<%= dom_id(@post, :comments) %>">
+      <%= render @post.comments %>
+    </div>
+    <%= render "posts/comments/new", post: @post, comment: Comment.new %>
+  </section>
+</article>

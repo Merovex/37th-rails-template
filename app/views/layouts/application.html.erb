@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Post Reference App" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="turbo-refresh-method" content="morph">
+    <meta name="turbo-refresh-scroll" content="preserve">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body data-controller="local-time">
+    <header class="app-header">
+      <% if Current.account %>
+        <a href="<%= main_app.root_path %>" class="app-header__brand">
+          <%= Current.account.name %>
+        </a>
+      <% end %>
+      <% if Current.authenticated? %>
+        <nav class="app-header__nav">
+          <span><%= Current.user&.name || Current.identity.email_address %></span>
+          <%= button_to "Sign out", session_path, method: :delete, class: "button button--link" %>
+        </nav>
+      <% end %>
+    </header>
+
+    <main class="app-main">
+      <% flash.each do |type, message| %>
+        <% next if type.to_s == "magic_link_code" %>
+        <div class="flash flash--<%= type %>"><%= message %></div>
+      <% end %>
+      <% if flash[:magic_link_code] %>
+        <div class="flash flash--dev">
+          Dev mode magic link code: <strong><%= flash[:magic_link_code] %></strong>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

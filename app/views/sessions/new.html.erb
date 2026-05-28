@@ -1,0 +1,13 @@
+<% content_for :title, "Sign in" %>
+
+<section class="auth">
+  <h1>Sign in</h1>
+  <%= form_with url: session_path, class: "form" do |f| %>
+    <div class="field">
+      <%= label_tag "session[email_address]", "Email" %>
+      <%= email_field_tag "session[email_address]", nil, required: true, autofocus: true,
+          autocomplete: "email" %>
+    </div>
+    <%= f.submit "Send me a code", class: "button" %>
+  <% end %>
+</section>

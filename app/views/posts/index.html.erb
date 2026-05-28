@@ -1,0 +1,16 @@
+<% content_for :title, "Posts" %>
+
+<%= turbo_stream_from Current.account %>
+
+<header class="page-header">
+  <h1>Posts</h1>
+  <%= link_to "New post", new_post_path, class: "button" %>
+</header>
+
+<section class="post-list">
+  <% if @posts.any? %>
+    <%= render partial: "posts/preview", collection: @posts, cached: [Current.user] %>
+  <% else %>
+    <p class="empty-state">No posts yet. <%= link_to "Write the first one.", new_post_path %></p>
+  <% end %>
+</section>

@@ -1,0 +1,11 @@
+draft_post:
+  account: acme
+  author: alice_at_acme
+  title: A draft
+  body: This is a draft.
+
+published_post:
+  account: acme
+  author: alice_at_acme
+  title: A published post
+  body: Hello world.

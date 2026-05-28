@@ -1,0 +1,11 @@
+<article id="<%= dom_id(preview, :preview) %>" class="post-preview <%= "post-preview--featured" if preview.featured? %>">
+  <h2><%= link_to preview.title, preview %></h2>
+  <p class="post-preview__meta">
+    by <%= preview.author.name %>
+    <time datetime="<%= preview.created_at.iso8601 %>" data-controller="local-time">
+      <%= preview.created_at.to_formatted_s(:long) %>
+    </time>
+    <% if preview.draft? %><span class="badge badge--draft">Draft</span><% end %>
+    <% if preview.featured? %><span class="badge badge--featured">Featured</span><% end %>
+  </p>
+</article>

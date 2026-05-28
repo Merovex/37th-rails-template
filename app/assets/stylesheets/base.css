@@ -1,0 +1,48 @@
+@layer base {
+  :root {
+    /* OKLCH tokens — perceptually uniform color space */
+    --color-bg:         oklch(98% 0.005 250);
+    --color-surface:    oklch(100% 0 0);
+    --color-text:       oklch(20% 0.02 250);
+    --color-muted:      oklch(55% 0.02 250);
+    --color-border:     oklch(90% 0.01 250);
+    --color-accent:     oklch(60% 0.18 250);
+    --color-accent-bg:  oklch(95% 0.04 250);
+    --color-danger:     oklch(55% 0.20 25);
+    --color-success:    oklch(65% 0.15 145);
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+
+    --radius: 0.375rem;
+    --shadow-1: 0 1px 2px oklch(0% 0 0 / 0.06);
+
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-size-base: clamp(0.95rem, 1vw, 1.05rem);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg:        oklch(15% 0.01 250);
+      --color-surface:   oklch(20% 0.01 250);
+      --color-text:      oklch(95% 0.01 250);
+      --color-muted:     oklch(70% 0.02 250);
+      --color-border:    oklch(30% 0.01 250);
+      --color-accent-bg: oklch(28% 0.06 250);
+    }
+  }
+
+  html { font-family: var(--font-sans); font-size: var(--font-size-base); color: var(--color-text); }
+  body { background: var(--color-bg); }
+
+  h1 { font-size: 1.75rem; font-weight: 700; }
+  h2 { font-size: 1.25rem; font-weight: 600; }
+  h3 { font-size: 1.05rem; font-weight: 600; }
+
+  a { color: var(--color-accent); }
+  a:hover { text-decoration: underline; }
+}

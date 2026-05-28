@@ -1,0 +1,7 @@
+_fixture:
+  model_class: Post::Publication
+
+published_post:
+  post: published_post
+  publisher: alice_at_acme
+  published_at: <%= 1.day.ago.iso8601 %>

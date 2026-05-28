@@ -1,0 +1,9 @@
+#!/usr/bin/env ruby
+APP_ROOT = File.expand_path("..", __dir__)
+
+unless system "command -v foreman > /dev/null 2>&1"
+  warn "Installing foreman..."
+  abort "Failed to install foreman" unless system "gem install foreman --no-document"
+end
+
+exec "foreman start -f Procfile.dev", *ARGV

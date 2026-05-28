@@ -1,0 +1,5 @@
+<%= turbo_stream.append dom_id(@post, :comments),
+    partial: "comments/comment", locals: { comment: @comment } %>
+
+<%= turbo_stream.update dom_id(@post, :new_comment),
+    partial: "posts/comments/new", locals: { post: @post, comment: Comment.new } %>

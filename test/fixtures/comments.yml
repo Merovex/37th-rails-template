@@ -1,0 +1,4 @@
+bobs_comment:
+  post: published_post
+  author: bob_at_acme
+  body: Nice post!

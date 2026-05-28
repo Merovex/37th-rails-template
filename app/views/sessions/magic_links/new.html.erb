@@ -1,0 +1,15 @@
+<% content_for :title, "Enter your code" %>
+
+<section class="auth">
+  <h1>Enter the 6-digit code</h1>
+  <p>We sent it to <%= session[:pending_email_address] %>.</p>
+
+  <%= form_with url: session_magic_link_path, class: "form" do |f| %>
+    <div class="field">
+      <%= label_tag :code %>
+      <%= text_field_tag :code, nil, required: true, autofocus: true,
+          inputmode: "numeric", autocomplete: "one-time-code", pattern: "\\d{6}" %>
+    </div>
+    <%= f.submit "Verify", class: "button" %>
+  <% end %>
+</section>

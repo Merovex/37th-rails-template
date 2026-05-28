@@ -1,0 +1,11 @@
+<div id="<%= dom_id(post, :new_comment) %>">
+  <% if post.commentable_by?(Current.user) %>
+    <%= form_with model: [post, comment], class: "form form--inline" do |f| %>
+      <%= f.text_area :body, rows: 2, required: true, placeholder: "Add a comment",
+          data: { controller: "autoresize" } %>
+      <%= f.submit "Post", class: "button" %>
+    <% end %>
+  <% else %>
+    <p class="muted">Commenting is closed.</p>
+  <% end %>
+</div>

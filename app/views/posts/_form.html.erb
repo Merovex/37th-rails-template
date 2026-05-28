@@ -1,0 +1,22 @@
+<%= form_with model: post, class: "form" do |f| %>
+  <% if post.errors.any? %>
+    <div class="form__errors">
+      <%= post.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :title %>
+    <%= f.text_field :title, required: true, autofocus: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :body %>
+    <%= f.text_area :body, rows: 10, data: { controller: "autoresize" } %>
+  </div>
+
+  <div class="form__actions">
+    <%= f.submit class: "button" %>
+    <%= link_to "Cancel", post.persisted? ? post : posts_path, class: "button button--link" %>
+  </div>
+<% end %>
